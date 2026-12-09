@@ -455,8 +455,8 @@ void pairwise_sort(BSharedVector<S, E>& vec, SortOrder order = SortOrder::ASC) {
  * @brief Bitonic sorting network for tables. Input length must be a power of two.
  */
 template <typename KeyT, typename ADataT, typename BDataT = KeyT>
-void bitonic_sort(std::vector<KeyT*> keys, std::vector<ADataT*> data_a,
-                  std::vector<BDataT*> data_b, const std::vector<SortOrder>& order) {
+void bitonic_sort(std::vector<KeyT*> keys, std::vector<ADataT*> data_a, std::vector<BDataT*> data_b,
+                  const std::vector<SortOrder>& order) {
     using EVec = std::remove_reference_t<decltype(keys[0]->vector)>;
     using Share = typename EVec::ShareT;
     BitonicNetwork<Share, EVec> net(keys[0]->size());

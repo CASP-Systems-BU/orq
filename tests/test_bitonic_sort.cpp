@@ -239,9 +239,8 @@ int main(int argc, char** argv) {
             data[0] = data[n / 2];
         }
         auto label = "n=" + std::to_string(n) + " ";
-        test_vector(label + "pairwise", data, [](B& v, SortOrder order) {
-            orq::operators::pairwise_sort(v, order);
-        });
+        test_vector(label + "pairwise", data,
+                    [](B& v, SortOrder order) { orq::operators::pairwise_sort(v, order); });
         test_vector(label + "forward", data, [](B& v, SortOrder order) {
             using E = std::decay_t<decltype(v.vector)>;
             orq::operators::ForwardBitonicNetwork<int, E> net(v.size());
@@ -252,8 +251,11 @@ int main(int argc, char** argv) {
     std::vector<MixedRow> mixed_pow2 = {{3, 1, 30, 300, 0}, {1, 4, 10, 100, 0}, {3, 1, 31, 301, 0},
                                         {2, 0, 20, 200, 0}, {1, 9, 11, 110, 0}, {2, 8, 28, 280, 0},
                                         {0, 1, 1, 10, 0},   {3, 0, 32, 320, 0}};
-    std::vector<MixedRow> mixed_any = {{3, 1, 30, 300, 0}, {1, 4, 10, 100, 0}, {3, 1, 31, 301, 0},
-                                       {2, 0, 20, 200, 0}, {0, 1, 1, 10, 0}};
+    std::vector<MixedRow> mixed_any = {{3, 1, 30, 300, 0},
+                                       {1, 4, 10, 100, 0},
+                                       {3, 1, 31, 301, 0},
+                                       {2, 0, 20, 200, 0},
+                                       {0, 1, 1, 10, 0}};
 
     test_mixed<orq::operators::BitonicNetwork>("Mixed columns, bitonic...", mixed_pow2);
     test_mixed<orq::operators::PairwiseNetwork>("Mixed columns, pairwise...", mixed_pow2);
